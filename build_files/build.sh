@@ -3,6 +3,8 @@
 set -ouex pipefail
 
 dnf install -y toolbox
+dnf -y copr enable oak443/clash-verge-rev
+dnf -y install clash-verge-rev
 dnf clean all
 
 cp -avf "/ctx/system_files"/. /
