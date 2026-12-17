@@ -2,6 +2,9 @@
 
 set -ouex pipefail
 
+dnf install -y toolbox
+dnf clean all
+
 cp -avf "/ctx/system_files"/. /
 
 IMAGE_NAME=silverblue /tmp/akmods-rpms/ublue-os/nvidia-install.sh
