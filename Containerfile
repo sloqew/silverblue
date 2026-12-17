@@ -12,6 +12,4 @@ RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=bind,from=nvidia-akmods,source=/rpms,target=/tmp/akmods-rpms \
     /ctx/build.sh
 
-RUN dnf5 install -y toolbox && dnf5 clean all
-
 RUN bootc container lint
