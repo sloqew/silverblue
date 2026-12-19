@@ -5,7 +5,7 @@ set -ouex pipefail
 dnf install -y toolbox
 dnf -y copr enable oak443/clash-verge-rev
 dnf -y install clash-verge-rev
-dnf clean all
+dnf -y copr remove oak443/clash-verge-rev
 
 cp -avf "/ctx/system_files"/. /
 
@@ -16,5 +16,7 @@ export DRACUT_NO_XATTR=1
 dracut --no-hostonly --kver "$KERNEL_VERSION" --reproducible --add ostree \
     -f "/usr/lib/modules/$KERNEL_VERSION/initramfs.img"
 chmod 0600 "/usr/lib/modules/$KERNEL_VERSION/initramfs.img"
+
+dnf clean all
 
 systemctl enable podman.socket
