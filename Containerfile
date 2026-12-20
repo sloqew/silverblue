@@ -3,7 +3,7 @@ COPY build_files /
 COPY system_files /system_files
 
 FROM ghcr.io/ublue-os/akmods-nvidia-open:main-45 AS nvidia-akmods
-FROM ghcr.io/fedora/silverblue:45
+FROM quay.io/fedora/silverblue:45
 
 RUN \
     --mount=type=bind,from=ctx,source=/,target=/ctx \
