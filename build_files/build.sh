@@ -2,6 +2,7 @@
 
 set -ouex pipefail
 
+dnf -y iinstall toolbox
 dnf -y copr enable oak443/clash-verge-rev
 dnf -y install clash-verge-rev
 dnf -y copr remove oak443/clash-verge-rev
